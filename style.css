@@ -593,11 +593,16 @@ a:hover {
 
 /* RESULTS ANIMATION */
 
+/* RESULTS ANIMATION */
+
 #SearchResults.active .results-header,
 #SearchResults.active .search-results,
 #SearchResults.active .home-button {
-    animation: resultsAppear 0.4s ease both;
+    animation: none;
+    opacity: 1;
+    transform: none;
 }
+
 
 @keyframes resultsAppear {
 
