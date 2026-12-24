@@ -11,13 +11,13 @@
 
 <body>
 
+
 <!-- HOME PAGE -->
 <div id="home_page" class="screen active">
+
     <div class="home-layout">
 
-        <!-- SEARCH HISTORY SIDEBAR -->
         <aside class="search-sidebar">
-
             <h3>Search History</h3>
 
             <div id="searchHistory">
@@ -27,61 +27,63 @@
             <button id="clearSearchHistory" class="clear-history">
                 Clear history
             </button>
-
         </aside>
 
-        <!-- MAIN HOMEPAGE -->
         <main class="home-main">
 
             <h1>Kaboom Search</h1>
             <p>Search the web your way.</p>
-    <img src="Light Mode icon.png" id="Themeswitch"
-             width="100"
-     onclick="changeBackground(); changeImage()"
-     style="cursor: pointer;">
+
+            <img src="Light Mode icon.png"
+                 id="Themeswitch"
+                 width="100"
+                 onclick="changeBackground(); changeImage()"
+                 style="cursor: pointer;">
+
             <div class="search-container">
-<div class="navigation">
+                <input id="searchBar" placeholder="Search or enter a URL">
+                <button id="go">Search</button>
+            </div>
 
-    <div class="nav-item">
-        <button onclick="window.open('https://sites.google.com/view/kaboomsearch/use-tools?authuser=0', '_blank')">
-            Use Tools
-        </button>
-    </div>
+            <div class="navigation">
 
-    <div class="nav-item">
-        <button onclick="window.open('https://sites.google.com/view/kaboomsearch/play-games?authuser=0', '_blank')">
-            Play Games
-        </button>
-    </div>
+                <div class="nav-item">
+                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/use-tools?authuser=0', '_blank')">
+                        Use Tools
+                    </button>
+                </div>
 
-    <div class="nav-item">
-        <button data-page="KaboomAI">
-            Kaboom A.I.
-        </button>
-    </div>
+                <div class="nav-item">
+                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/play-games?authuser=0', '_blank')">
+                        Play Games
+                    </button>
+                </div>
 
-    <div class="nav-item">
-        <button onclick="window.open('https://sites.google.com/view/kaboomsearch/social-media', '_blank')">
-            Social Media
-        </button>
+                <div class="nav-item">
+                    <button data-page="KaboomAI">Kaboom A.I.</button>
+                </div>
+
+                <div class="nav-item">
+                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/social-media', '_blank')">
+                        Social Media
+                    </button>
+                </div>
+
+            </div>
+
+        </main>
+
     </div>
 
 </div>
-                <input id="searchBar"
-                       placeholder="Search or enter a URL">
 
-                <button id="go">Search</button>
 
-            </div>
 <!-- SEARCH RESULTS PAGE -->
 <div id="SearchResults" class="screen">
 
     <div class="results-header">
-
         <h1>Kaboom Search</h1>
-
         <p id="resultsCount"></p>
-
     </div>
 
     <div id="resultsList" class="search-results"></div>
@@ -91,7 +93,10 @@
     </button>
 
 </div>
-    <!-- PLAY GAMES -->
+
+
+<!-- PLAY GAMES -->
+
     <div id="PlayGames" class="screen">
 
         <h1>Play Games</h1>
