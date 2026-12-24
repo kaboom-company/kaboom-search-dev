@@ -132,12 +132,13 @@ clearHistoryButton.addEventListener("click", function() {
 
 // SEARCH BAR
 
+
 async function performSearch() {
 
     var searchText = document.getElementById("searchBar").value.trim();
     var search = searchText.toLowerCase();
 
-    if (search === "") return;
+    if (searchText === "") return;
 
     addSearchHistory(searchText);
 
@@ -171,15 +172,16 @@ async function performSearch() {
         return;
     }
 
-   // SHOW SEARCH RESULTS PAGE
+    // OPEN SEARCH RESULTS PAGE
 
-var resultsList = document.getElementById("resultsList");
-var resultsCount = document.getElementById("resultsCount");
+    var resultsList = document.getElementById("resultsList");
+    var resultsCount = document.getElementById("resultsCount");
 
-showScreen("SearchResults");
+    showScreen("SearchResults");
 
-resultsList.innerHTML = "<p>Searching the web...</p>";
-resultsCount.textContent = "Searching...";
+    resultsList.innerHTML = "<p>Searching the web...</p>";
+    resultsCount.textContent = "Searching...";
+
     try {
 
         var response = await fetch(
@@ -199,13 +201,17 @@ resultsCount.textContent = "Searching...";
         var data = await response.json();
 
         if (!response.ok) {
-            throw new Error("Search failed.");
+            throw new Error(data.error || "Search request failed.");
+        }
+
+        if (!data.results || data.results.length === 0) {
+            resultsList.innerHTML = "<p>No results found. Try another search.</p>";
+            resultsCount.textContent = "No results";
+            return;
         }
 
         resultsList.innerHTML = "";
-
-        resultsCount.textContent =
-            data.results.length + " search results";
+        resultsCount.textContent = data.results.length + " search results";
 
         data.results.forEach(function(result) {
 
@@ -237,7 +243,9 @@ resultsCount.textContent = "Searching...";
         resultsList.innerHTML =
             "<p>Sorry! Something went wrong while searching.</p>";
 
-        console.error(error);
+        resultsCount.textContent = "Search failed";
+
+        console.error("Kaboom Search error:", error);
 
     }
 
