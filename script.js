@@ -531,3 +531,29 @@ newChatButton.addEventListener("click", newChat);
 // START FIRST CHAT
 
 newChat();
+
+
+// RESULTS PAGE SEARCH BAR
+
+document.getElementById("resultsSearchButton")
+    .addEventListener("click", function() {
+
+        var newSearch = document.getElementById("resultsSearchBar").value.trim();
+
+        if (newSearch === "") return;
+
+        document.getElementById("searchBar").value = newSearch;
+
+        performSearch();
+
+    });
+
+document.getElementById("resultsSearchBar")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            document.getElementById("resultsSearchButton").click();
+        }
+
+    });
+
