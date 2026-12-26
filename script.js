@@ -135,19 +135,17 @@ clearHistoryButton.addEventListener("click", function() {
 // KABOOM SEARCH + IMAGE SEARCH
 // =================================
 
-var searchMode = "all";
+var homeMode = "all";
+var resultsMode = "all";
 var lastSearchQuery = "";
 
 async function performSearch(query, mode) {
 
     var searchText = (query || document.getElementById("searchBar").value).trim();
-    var activeMode = mode || searchMode;
-
+var activeMode = mode || homeMode;
     if (searchText === "") return;
 searchMode = activeMode;
 lastSearchQuery = searchText;
-
-updateSearchModeButtons(activeMode);
 
     addSearchHistory(searchText);
 
@@ -215,7 +213,15 @@ if (activeMode === "direct") {
         "real madrid": "https://www.realmadrid.com/",
         "ipl": "https://www.iplt20.com/"
     };
+// Direct Links didn't find a shortcut.
+// Fall back to normal web search.
+if (activeMode === "direct") {
+    activeMode = "all";
+}
 
+resultsMode = activeMode;
+
+updateResultsButtons(resultsMode);
     // NORMALISE SEARCH AND CHECK FOR EXACT MATCH
     var shortcutQuery = searchText.toLowerCase().trim()
         .replace(/\s+/g, " ");
@@ -276,7 +282,7 @@ if (activeMode === "direct") {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    action: "search",
+action: activeMode === "images" ? "images" : "search",
                     query: searchText
                 })
             }
@@ -393,16 +399,18 @@ if (activeMode === "direct") {
 document.getElementById("go").addEventListener("click", function() {
     performSearch(
         document.getElementById("searchBar").value,
-        searchMode
+        homeMode
     );
 });
-
 // SEARCH BAR ENTER KEY
 
 document.getElementById("searchBar").addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
-        performSearch();
+      performSearch(
+    document.getElementById("searchBar").value,
+    homeMode
+);
     }
 
 });
@@ -675,7 +683,7 @@ document.getElementById("resultsSearchButton")
 
         performSearch(
             document.getElementById("resultsSearchBar").value,
-            searchMode
+            resultsMode
         );
 
     });
@@ -689,9 +697,10 @@ document.getElementById("resultsSearchBar")
     });
 
 
-// =================================
-// KABOOM SEARCH MODE TOGGLE
-// =================================
+
+ // =================================
+ // SEPARATE SEARCH MODE TOGGLES
+ // =================================
 
 var allTab = document.getElementById("allTab");
 var imagesTab = document.getElementById("imagesTab");
@@ -700,74 +709,87 @@ var homeAllTab = document.getElementById("homeAllTab");
 var homeDirectTab = document.getElementById("homeDirectTab");
 
 
-// UPDATE ALL FOUR BUTTONS
+// UPDATE HOMEPAGE BUTTONS
 
-function updateSearchModeButtons(mode) {
+function updateHomeButtons() {
 
     if (homeAllTab) {
-        homeAllTab.classList.toggle("active", mode === "all");
+        homeAllTab.classList.toggle("active", homeMode === "all");
     }
 
     if (homeDirectTab) {
-        homeDirectTab.classList.toggle("active", mode === "direct");
+        homeDirectTab.classList.toggle("active", homeMode === "direct");
     }
+
+}
+
+
+// UPDATE RESULTS BUTTONS
+
+function updateResultsButtons(mode) {
 
     if (allTab) {
         allTab.classList.toggle("active", mode === "all");
     }
 
-    if (directTab) {
-        directTab.classList.toggle("active", mode === "direct");
+    if (imagesTab) {
+        imagesTab.classList.toggle("active", mode === "images");
     }
 
 }
 
 
-// CHANGE MODE
-
-function changeSearchMode(mode, shouldSearch) {
-
-    searchMode = mode;
-
-    updateSearchModeButtons(mode);
-
-    if (shouldSearch !== false && lastSearchQuery) {
-        performSearch(lastSearchQuery, mode);
-    }
-
-}
-
-
-// HOMEPAGE BUTTONS
+// HOMEPAGE TOGGLE
 
 if (homeAllTab) {
     homeAllTab.addEventListener("click", function() {
-        changeSearchMode("all", false);
+
+        homeMode = "all";
+        updateHomeButtons();
+
     });
 }
 
 if (homeDirectTab) {
     homeDirectTab.addEventListener("click", function() {
-        changeSearchMode("direct", false);
+
+        homeMode = "direct";
+        updateHomeButtons();
+
     });
 }
 
 
-// RESULTS PAGE BUTTONS
+// RESULTS PAGE TOGGLE
 
 if (allTab) {
     allTab.addEventListener("click", function() {
-        changeSearchMode("all", true);
+
+        resultsMode = "all";
+        updateResultsButtons(resultsMode);
+
+        if (lastSearchQuery) {
+            performSearch(lastSearchQuery, "all");
+        }
+
     });
 }
 
-if (directTab) {
-    directTab.addEventListener("click", function() {
-        changeSearchMode("direct", true);
+if (imagesTab) {
+    imagesTab.addEventListener("click", function() {
+
+        resultsMode = "images";
+        updateResultsButtons(resultsMode);
+
+        if (lastSearchQuery) {
+            performSearch(lastSearchQuery, "images");
+        }
+
     });
 }
 
 
-// INITIAL MODE
+// INITIAL BUTTON STATES
 
-updateSearchModeButtons(searchMode);
+updateHomeButtons();
+updateResultsButtons(resultsMode);
