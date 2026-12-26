@@ -792,13 +792,16 @@ document.getElementById("resultsSearchBar")
     });
 
 
-
- // =================================
- // SEPARATE SEARCH MODE TOGGLES
- // =================================
+// =================================
+// SEPARATE SEARCH MODE TOGGLES
+// =================================
 
 var allTab = document.getElementById("allTab");
 var imagesTab = document.getElementById("imagesTab");
+var clipsTab = document.getElementById("clipsTab");
+var soundsTab = document.getElementById("soundsTab");
+var shoppingTab = document.getElementById("shoppingTab");
+var newsTab = document.getElementById("newsTab");
 
 var homeAllTab = document.getElementById("homeAllTab");
 var homeDirectTab = document.getElementById("homeDirectTab");
@@ -823,13 +826,22 @@ function updateHomeButtons() {
 
 function updateResultsButtons(mode) {
 
-    if (allTab) {
-        allTab.classList.toggle("active", mode === "all");
-    }
+    var tabs = {
+        all: allTab,
+        images: imagesTab,
+        clips: clipsTab,
+        sounds: soundsTab,
+        shopping: shoppingTab,
+        news: newsTab
+    };
 
-    if (imagesTab) {
-        imagesTab.classList.toggle("active", mode === "images");
-    }
+    Object.keys(tabs).forEach(function(key) {
+
+        if (tabs[key]) {
+            tabs[key].classList.toggle("active", mode === key);
+        }
+
+    });
 
 }
 
@@ -838,48 +850,69 @@ function updateResultsButtons(mode) {
 
 if (homeAllTab) {
     homeAllTab.addEventListener("click", function() {
-
         homeMode = "all";
         updateHomeButtons();
-
     });
 }
 
 if (homeDirectTab) {
     homeDirectTab.addEventListener("click", function() {
-
         homeMode = "direct";
         updateHomeButtons();
-
     });
 }
 
 
-// RESULTS PAGE TOGGLE
+// RESULTS PAGE TAB FUNCTION
+
+function selectResultsTab(mode) {
+
+    resultsMode = mode;
+
+    updateResultsButtons(mode);
+
+    if (lastSearchQuery) {
+        performSearch(lastSearchQuery, mode);
+    }
+
+}
+
+
+// RESULTS PAGE BUTTONS
 
 if (allTab) {
     allTab.addEventListener("click", function() {
-
-        resultsMode = "all";
-        updateResultsButtons(resultsMode);
-
-        if (lastSearchQuery) {
-            performSearch(lastSearchQuery, "all");
-        }
-
+        selectResultsTab("all");
     });
 }
 
 if (imagesTab) {
     imagesTab.addEventListener("click", function() {
+        selectResultsTab("images");
+    });
+}
 
-        resultsMode = "images";
-        updateResultsButtons(resultsMode);
+if (clipsTab) {
+    clipsTab.addEventListener("click", function() {
+        selectResultsTab("clips");
+    });
+}
 
-        if (lastSearchQuery) {
-            performSearch(lastSearchQuery, "images");
-        }
+if (soundsTab) {
+    soundsTab.addEventListener("click", function() {
+        selectResultsTab("sounds");
+    });
+}
 
+if (shoppingTab) {
+    shoppingTab.addEventListener("click", function() {
+        selectResultsTab("shopping");
+    });
+}
+
+if (newsTab) {
+    newsTab.addEventListener("click", function() {
+        selectResultsTab("news");
     });
 }
 
