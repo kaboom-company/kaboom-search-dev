@@ -705,15 +705,24 @@ var homeImagesTab = document.getElementById("homeImagesTab");
 function updateSearchModeButtons(mode) {
 
     // Homepage buttons
-    homeAllTab.classList.toggle("active", mode === "all");
-    homeImagesTab.classList.toggle("active", mode === "images");
+    if (homeAllTab) {
+        homeAllTab.classList.toggle("active", mode === "all");
+    }
+
+    if (homeImagesTab) {
+        homeImagesTab.classList.toggle("active", mode === "images");
+    }
 
     // Results page buttons
-    allTab.classList.toggle("active", mode === "all");
-    imagesTab.classList.toggle("active", mode === "images");
+    if (allTab) {
+        allTab.classList.toggle("active", mode === "all");
+    }
+
+    if (imagesTab) {
+        imagesTab.classList.toggle("active", mode === "images");
+    }
 
 }
-
 
 // CHANGE SEARCH MODE
 
