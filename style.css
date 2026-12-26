@@ -800,3 +800,33 @@ a:hover {
     }
 
 }
+/* =================================
+   KABOOM SEARCH RESULTS FIX
+================================= */
+
+#SearchResults {
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+}
+
+#SearchResults.active {
+    display: block;
+}
+
+#resultsList {
+    display: block;
+    width: 100%;
+    min-height: 200px;
+    height: auto;
+    overflow: visible;
+}
+
+.search-result {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 15px;
+    height: auto;
+    min-height: 80px;
+}
