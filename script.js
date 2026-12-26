@@ -694,7 +694,7 @@ document.getElementById("resultsSearchBar")
 // =================================
 
 var allTab = document.getElementById("allTab");
-var directTab = document.getElementById("directTab");
+var imagesTab = document.getElementById("imagesTab");
 
 var homeAllTab = document.getElementById("homeAllTab");
 var homeDirectTab = document.getElementById("homeDirectTab");
