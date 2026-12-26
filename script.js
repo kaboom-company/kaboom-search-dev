@@ -282,8 +282,13 @@ updateResultsButtons(resultsMode);
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-action: activeMode === "images" ? "images" : "search",
-                    query: searchText
+action:
+    activeMode === "images" ? "images" :
+    activeMode === "clips" ? "videos" :
+    activeMode === "news" ? "news" :
+    "search",
+
+query: searchText
                 })
             }
         );
@@ -341,7 +346,97 @@ action: activeMode === "images" ? "images" : "search",
 
             return;
         }
+// =================================
+// PIXABAY VIDEO RESULTS
+// =================================
 
+if (activeMode === "clips") {
+
+    if (!data.videos || data.videos.length === 0) {
+        resultsList.innerHTML = "<p>No videos found. Try another search.</p>";
+        resultsCount.textContent = "No videos found";
+        return;
+    }
+
+    resultsCount.textContent = data.total + " videos found";
+
+    var videoGrid = document.createElement("div");
+    videoGrid.className = "video-results-grid";
+
+    data.videos.forEach(function(video) {
+
+        var card = document.createElement("div");
+        card.className = "video-result-card";
+
+        var player = document.createElement("video");
+        player.src = video.videoURL;
+        player.poster = video.thumbnailURL;
+        player.controls = true;
+        player.preload = "none";
+        player.playsInline = true;
+
+        var title = document.createElement("p");
+        title.textContent = video.tags || "Pixabay video";
+
+        var source = document.createElement("a");
+        source.href = video.pageURL;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = "View on Pixabay";
+
+        card.appendChild(player);
+        card.appendChild(title);
+        card.appendChild(source);
+
+        videoGrid.appendChild(card);
+
+    });
+
+    resultsList.appendChild(videoGrid);
+
+    return;
+}
+// =================================
+// TAVILY NEWS RESULTS
+// =================================
+
+if (activeMode === "news") {
+
+    if (!data.results || data.results.length === 0) {
+        resultsList.innerHTML = "<p>No news articles found.</p>";
+        resultsCount.textContent = "No news found";
+        return;
+    }
+
+    resultsCount.textContent = data.results.length + " news articles";
+
+    data.results.forEach(function(article) {
+
+        var item = document.createElement("div");
+        item.className = "search-result";
+
+        var heading = document.createElement("h3");
+        var link = document.createElement("a");
+
+        link.textContent = article.title || article.url;
+        link.href = article.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        heading.appendChild(link);
+
+        var description = document.createElement("p");
+        description.textContent = article.content || "";
+
+        item.appendChild(heading);
+        item.appendChild(description);
+
+        resultsList.appendChild(item);
+
+    });
+
+    return;
+}
         // =================================
         // NORMAL TAVILY SEARCH RESULTS
         // =================================
