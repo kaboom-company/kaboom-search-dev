@@ -130,56 +130,141 @@ clearHistoryButton.addEventListener("click", function() {
 
 });
 
-// SEARCH BAR
 
+// =================================
+// KABOOM SEARCH + IMAGE SEARCH
+// =================================
 
-async function performSearch() {
+var searchMode = "all";
+var lastSearchQuery = "";
 
-    var searchText = document.getElementById("searchBar").value.trim();
-    var search = searchText.toLowerCase();
+async function performSearch(query, mode) {
+
+    var searchText = (query || document.getElementById("searchBar").value).trim();
+    var activeMode = mode || searchMode;
 
     if (searchText === "") return;
+searchMode = activeMode;
+lastSearchQuery = searchText;
+
+updateSearchModeButtons(activeMode);
 
     addSearchHistory(searchText);
 
-    // SPECIAL PAGE SHORTCUTS
+    // SPECIAL PAGE SHORTCUTS - NORMAL SEARCH ONLY
 
-    if (search.includes("use tools")) {
-        window.open("https://sites.google.com/view/kaboomsearch/use-tools?authuser=0", "_blank");
+    if (activeMode === "all") {
+
+    // TOP GLOBAL GOOGLE SEARCH SHORTCUTS
+    var websiteShortcuts = {
+
+        // Search ranking: website names
+        "chatgpt": "https://chatgpt.com/",
+        "chat gpt": "https://chatgpt.com/",
+        "gpt": "https://chatgpt.com/",
+        "whatsapp web": "https://web.whatsapp.com/",
+        "wa web": "https://web.whatsapp.com/",
+        "youtube": "https://www.youtube.com/",
+        "yt": "https://www.youtube.com/",
+        "amazon": "https://www.amazon.com/",
+        "canva": "https://www.canva.com/",
+        "facebook": "https://www.facebook.com/",
+        "fb": "https://www.facebook.com/",
+        "gmail": "https://mail.google.com/",
+        "instagram": "https://www.instagram.com/",
+        "ig": "https://www.instagram.com/",
+        "google": "https://www.google.com/",
+        "gemini": "https://gemini.google.com/",
+        "gemini ai": "https://gemini.google.com/",
+        "whatsapp": "https://www.whatsapp.com/",
+        "roblox": "https://www.roblox.com/",
+        "tiktok": "https://www.tiktok.com/",
+        "google translate": "https://translate.google.com/",
+        "pinterest": "https://www.pinterest.com/",
+        "wordle": "https://www.nytimes.com/games/wordle/index.html",
+        "google maps": "https://maps.google.com/",
+        "maps": "https://maps.google.com/",
+        "netflix": "https://www.netflix.com/",
+        "outlook": "https://outlook.live.com/",
+        "yahoo": "https://www.yahoo.com/",
+        "yahoo mail": "https://mail.yahoo.com/",
+        "linkedin": "https://www.linkedin.com/",
+        "spotify": "https://open.spotify.com/",
+        "discord": "https://discord.com/",
+        "twitter": "https://x.com/",
+        "x": "https://x.com/",
+        "hotmail": "https://outlook.live.com/",
+        "shein": "https://www.shein.com/",
+        "walmart": "https://www.walmart.com/",
+        "bbc news": "https://www.bbc.co.uk/news",
+        "ebay": "https://www.ebay.com/",
+        "ikea": "https://www.ikea.com/",
+        "temu": "https://www.temu.com/",
+        "flipkart": "https://www.flipkart.com/",
+        "google docs": "https://docs.google.com/",
+        "openai": "https://openai.com/",
+        "amazon prime": "https://www.primevideo.com/",
+        "yandex": "https://yandex.com/",
+        "google flights": "https://www.google.com/travel/flights",
+        "speedtest": "https://www.speedtest.net/",
+        "speed test": "https://www.speedtest.net/",
+        "poki": "https://poki.com/",
+        "kahoot": "https://kahoot.com/",
+        "premier league": "https://www.premierleague.com/",
+        "nfl": "https://www.nfl.com/",
+        "nba": "https://www.nba.com/",
+        "real madrid": "https://www.realmadrid.com/",
+        "ipl": "https://www.iplt20.com/"
+    };
+
+    // NORMALISE SEARCH AND CHECK FOR EXACT MATCH
+    var shortcutQuery = searchText.toLowerCase().trim()
+        .replace(/\s+/g, " ");
+
+    if (websiteShortcuts[shortcutQuery]) {
+        window.open(websiteShortcuts[shortcutQuery], "_blank");
         return;
     }
 
-    if (search.includes("games")) {
-        window.open("https://sites.google.com/view/kaboomsearch/play-games?authuser=0", "_blank");
-        return;
+        var search = searchText.toLowerCase();
+
+        if (search.includes("use tools")) {
+            window.open("https://sites.google.com/view/kaboomsearch/use-tools?authuser=0", "_blank");
+            return;
+        }
+
+        if (search.includes("games")) {
+            window.open("https://sites.google.com/view/kaboomsearch/play-games?authuser=0", "_blank");
+            return;
+        }
+
+        if (search === "ai") {
+            showScreen("KaboomAI");
+            return;
+        }
+
+        if (search.includes("social media")) {
+            window.open("https://sites.google.com/view/kaboomsearch/social-media", "_blank");
+            return;
+        }
+
+        if (
+            searchText.startsWith("http://") ||
+            searchText.startsWith("https://")
+        ) {
+            window.open(searchText, "_blank");
+            return;
+        }
     }
-
-    if (search === "ai") {
-        showScreen("KaboomAI");
-        return;
-    }
-
-    if (search.includes("social media")) {
-        window.open("https://sites.google.com/view/kaboomsearch/social-media", "_blank");
-        return;
-    }
-
-    // OPEN DIRECT URLS
-
-    if (searchText.startsWith("http://") ||
-        searchText.startsWith("https://")) {
-        window.open(searchText, "_blank");
-        return;
-    }
-
-    // OPEN SEARCH RESULTS PAGE
 
     var resultsList = document.getElementById("resultsList");
     var resultsCount = document.getElementById("resultsCount");
 
+    document.getElementById("resultsSearchBar").value = searchText;
+
     showScreen("SearchResults");
 
-    resultsList.innerHTML = "<p>Searching the web...</p>";
+    resultsList.innerHTML = "<p>Searching...</p>";
     resultsCount.textContent = "Searching...";
 
     try {
@@ -192,7 +277,7 @@ async function performSearch() {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    action: "search",
+                    action: activeMode === "images" ? "images" : "search",
                     query: searchText
                 })
             }
@@ -204,14 +289,69 @@ async function performSearch() {
             throw new Error(data.error || "Search request failed.");
         }
 
+        resultsList.innerHTML = "";
+
+        // =================================
+        // PIXABAY IMAGE RESULTS
+        // =================================
+
+        if (activeMode === "images") {
+
+            if (!data.images || data.images.length === 0) {
+                resultsList.innerHTML =
+                    "<p>No images found. Try another search.</p>";
+
+                resultsCount.textContent = "No images found";
+                return;
+            }
+
+            resultsCount.textContent =
+                data.total + " images found";
+
+            var imageGrid = document.createElement("div");
+            imageGrid.className = "image-results-grid";
+
+            data.images.forEach(function(image) {
+
+                var card = document.createElement("a");
+
+                card.className = "image-result-card";
+                card.href = image.pageURL;
+                card.target = "_blank";
+                card.rel = "noopener noreferrer";
+                card.title = image.tags || "View image on Pixabay";
+
+                var picture = document.createElement("img");
+
+                picture.src = image.previewURL;
+                picture.alt = image.tags || "Pixabay image";
+                picture.loading = "lazy";
+
+                card.appendChild(picture);
+                imageGrid.appendChild(card);
+
+            });
+
+            resultsList.appendChild(imageGrid);
+
+            return;
+        }
+
+        // =================================
+        // NORMAL TAVILY SEARCH RESULTS
+        // =================================
+
         if (!data.results || data.results.length === 0) {
-            resultsList.innerHTML = "<p>No results found. Try another search.</p>";
+
+            resultsList.innerHTML =
+                "<p>No results found. Try another search.</p>";
+
             resultsCount.textContent = "No results";
             return;
         }
 
-        resultsList.innerHTML = "";
-        resultsCount.textContent = data.results.length + " search results";
+        resultsCount.textContent =
+            data.results.length + " search results";
 
         data.results.forEach(function(result) {
 
@@ -251,15 +391,11 @@ async function performSearch() {
 
 }
 
-document.getElementById("go").addEventListener("click", performSearch);
-document.getElementById("go").addEventListener("click", performSearch);
-
-// BACK TO HOMEPAGE
-
-document.getElementById("returnHome").addEventListener("click", function() {
-
-    showScreen("home_page");
-
+document.getElementById("go").addEventListener("click", function() {
+    performSearch(
+        document.getElementById("searchBar").value,
+        searchMode
+    );
 });
 
 // SEARCH BAR ENTER KEY
@@ -538,16 +674,12 @@ newChat();
 document.getElementById("resultsSearchButton")
     .addEventListener("click", function() {
 
-        var newSearch = document.getElementById("resultsSearchBar").value.trim();
-
-        if (newSearch === "") return;
-
-        document.getElementById("searchBar").value = newSearch;
-
-        performSearch();
+        performSearch(
+            document.getElementById("resultsSearchBar").value,
+            searchMode
+        );
 
     });
-
 document.getElementById("resultsSearchBar")
     .addEventListener("keydown", function(event) {
 
@@ -557,3 +689,70 @@ document.getElementById("resultsSearchBar")
 
     });
 
+// =================================
+// KABOOM SEARCH MODE TOGGLE
+// =================================
+
+var allTab = document.getElementById("allTab");
+var imagesTab = document.getElementById("imagesTab");
+
+var homeAllTab = document.getElementById("homeAllTab");
+var homeImagesTab = document.getElementById("homeImagesTab");
+
+
+// UPDATE ALL FOUR TOGGLE BUTTONS
+
+function updateSearchModeButtons(mode) {
+
+    // Homepage buttons
+    homeAllTab.classList.toggle("active", mode === "all");
+    homeImagesTab.classList.toggle("active", mode === "images");
+
+    // Results page buttons
+    allTab.classList.toggle("active", mode === "all");
+    imagesTab.classList.toggle("active", mode === "images");
+
+}
+
+
+// CHANGE SEARCH MODE
+
+function changeSearchMode(mode, shouldSearch) {
+
+    searchMode = mode;
+
+    updateSearchModeButtons(mode);
+
+    // Only search automatically when switching on results page
+    if (shouldSearch !== false && lastSearchQuery) {
+        performSearch(lastSearchQuery, mode);
+    }
+
+}
+
+
+// HOMEPAGE BUTTONS
+
+homeAllTab.addEventListener("click", function() {
+    changeSearchMode("all", false);
+});
+
+homeImagesTab.addEventListener("click", function() {
+    changeSearchMode("images", false);
+});
+
+
+// RESULTS PAGE BUTTONS
+
+allTab.addEventListener("click", function() {
+    changeSearchMode("all", true);
+});
+
+imagesTab.addEventListener("click", function() {
+    changeSearchMode("images", true);
+});
+
+
+// INITIAL MODE
+
+updateSearchModeButtons(searchMode);
