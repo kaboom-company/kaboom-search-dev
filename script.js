@@ -153,8 +153,7 @@ updateSearchModeButtons(activeMode);
 
     // SPECIAL PAGE SHORTCUTS - NORMAL SEARCH ONLY
 
-    if (activeMode === "all") {
-
+if (activeMode === "direct") {
     // TOP GLOBAL GOOGLE SEARCH SHORTCUTS
     var websiteShortcuts = {
 
@@ -277,7 +276,7 @@ updateSearchModeButtons(activeMode);
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    action: activeMode === "images" ? "images" : "search",
+                    action: "search",
                     query: searchText
                 })
             }
@@ -689,42 +688,42 @@ document.getElementById("resultsSearchBar")
 
     });
 
+
 // =================================
 // KABOOM SEARCH MODE TOGGLE
 // =================================
 
 var allTab = document.getElementById("allTab");
-var imagesTab = document.getElementById("imagesTab");
+var directTab = document.getElementById("directTab");
 
 var homeAllTab = document.getElementById("homeAllTab");
-var homeImagesTab = document.getElementById("homeImagesTab");
+var homeDirectTab = document.getElementById("homeDirectTab");
 
 
-// UPDATE ALL FOUR TOGGLE BUTTONS
+// UPDATE ALL FOUR BUTTONS
 
 function updateSearchModeButtons(mode) {
 
-    // Homepage buttons
     if (homeAllTab) {
         homeAllTab.classList.toggle("active", mode === "all");
     }
 
-    if (homeImagesTab) {
-        homeImagesTab.classList.toggle("active", mode === "images");
+    if (homeDirectTab) {
+        homeDirectTab.classList.toggle("active", mode === "direct");
     }
 
-    // Results page buttons
     if (allTab) {
         allTab.classList.toggle("active", mode === "all");
     }
 
-    if (imagesTab) {
-        imagesTab.classList.toggle("active", mode === "images");
+    if (directTab) {
+        directTab.classList.toggle("active", mode === "direct");
     }
 
 }
 
-// CHANGE SEARCH MODE
+
+// CHANGE MODE
 
 function changeSearchMode(mode, shouldSearch) {
 
@@ -732,7 +731,6 @@ function changeSearchMode(mode, shouldSearch) {
 
     updateSearchModeButtons(mode);
 
-    // Only search automatically when switching on results page
     if (shouldSearch !== false && lastSearchQuery) {
         performSearch(lastSearchQuery, mode);
     }
@@ -742,24 +740,32 @@ function changeSearchMode(mode, shouldSearch) {
 
 // HOMEPAGE BUTTONS
 
-homeAllTab.addEventListener("click", function() {
-    changeSearchMode("all", false);
-});
+if (homeAllTab) {
+    homeAllTab.addEventListener("click", function() {
+        changeSearchMode("all", false);
+    });
+}
 
-homeImagesTab.addEventListener("click", function() {
-    changeSearchMode("images", false);
-});
+if (homeDirectTab) {
+    homeDirectTab.addEventListener("click", function() {
+        changeSearchMode("direct", false);
+    });
+}
 
 
 // RESULTS PAGE BUTTONS
 
-allTab.addEventListener("click", function() {
-    changeSearchMode("all", true);
-});
+if (allTab) {
+    allTab.addEventListener("click", function() {
+        changeSearchMode("all", true);
+    });
+}
 
-imagesTab.addEventListener("click", function() {
-    changeSearchMode("images", true);
-});
+if (directTab) {
+    directTab.addEventListener("click", function() {
+        changeSearchMode("direct", true);
+    });
+}
 
 
 // INITIAL MODE
