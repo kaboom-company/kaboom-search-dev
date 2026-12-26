@@ -45,39 +45,36 @@
                 <button id="go">Search</button>
             </div>
 
-            <div class="navigation">
+     <div class="navigation">
 
-                <div class="nav-item">
-                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/use-tools?authuser=0', '_blank')">
-                        Use Tools
-                    </button>
-                </div>
+    <div class="nav-item">
+        <button onclick="window.open('https://sites.google.com/view/kaboomsearch/use-tools?authuser=0', '_blank')">
+            Use Tools
+        </button>
+    </div>
 
-                <div class="nav-item">
-                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/play-games?authuser=0', '_blank')">
-                        Play Games
-                    </button>
-                </div>
+    <div class="nav-item">
+        <button onclick="window.open('https://sites.google.com/view/kaboomsearch/play-games?authuser=0', '_blank')">
+            Play Games
+        </button>
+    </div>
 
-                <div class="nav-item">
-                    <button data-page="KaboomAI">Kaboom A.I.</button>
-                </div>
+    <div class="nav-item">
+        <button data-page="KaboomAI">Kaboom A.I.</button>
+    </div>
 
-                <div class="nav-item">
-                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/social-media', '_blank')">
-                        Social Media
-                    </button>
-                </div>
+    <!-- SEARCH MODE TOGGLE -->
+    <div class="mode-toggle">
+        <button id="homeAllTab" class="mode-button active" type="button">
+             Search
+        </button>
 
-            </div>
-
-        </main>
-
+        <button id="homeImagesTab" class="mode-button" type="button">
+             Images
+        </button>
     </div>
 
 </div>
-
-
 
 <!-- SEARCH RESULTS PAGE -->
 <div id="SearchResults" class="screen">
@@ -87,34 +84,27 @@
         <h1>Kaboom Search</h1>
 
         <div class="results-search-container">
+            <input id="resultsSearchBar" placeholder="Search the web...">
+            <button id="resultsSearchButton">Search</button>
+        </div>
 
-            <input
-                id="resultsSearchBar"
-                placeholder="Search the web..."
-            >
-
-            <button id="resultsSearchButton">
-                Search
-            </button>
-
+        <div class="search-tabs">
+            <button id="allTab" class="search-tab active">All</button>
+            <button id="imagesTab" class="search-tab">Images</button>
         </div>
 
     </div>
 
-    <div class="results-header">
-        <p id="resultsCount"></p>
+    <div id="resultsCount"></div>
+
+    <div id="resultsList"></div>
+
+    <div class="bottom-nav">
+        <button class="home-button">Return to Homepage</button>
     </div>
 
-    <div id="resultsList" class="search-results"></div>
-
-    <button id="returnHome" class="home-button">
-      Return to Homepage
-    </button>
-
 </div>
-
-
-
+    
 <!-- PLAY GAMES -->
 
     <div id="PlayGames" class="screen">
@@ -245,6 +235,13 @@
 
 </div>
     <script src="script.js"></script>
-
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K7LF57L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+               
 </body>
 </html>
+
