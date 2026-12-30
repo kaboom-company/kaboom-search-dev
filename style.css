@@ -7,11 +7,13 @@
     box-sizing: border-box;
 }
 
+    html,
 body {
+    width: 100%;
+    min-height: 100%;
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
-    color: var(--text);
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 :root {
@@ -168,7 +170,7 @@ p {
     align-items: center;
     gap: 10px;
     max-width: 650px;
-    margin: 0 auto 55px;
+    margin: 0 auto 20px;
 }
 
 input {
@@ -758,9 +760,11 @@ a:hover {
 ================================= */
 
 .mode-toggle {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 0;
+    width: fit-content;
+    margin: 0 auto 20px;
     border: 1px solid var(--border);
     border-radius: 8px;
     overflow: hidden;
@@ -768,7 +772,7 @@ a:hover {
 }
 
 .mode-toggle .mode-button {
-    min-width: 125px;
+    min-width: 100px;
     padding: 14px 17px;
     border: none;
     border-radius: 0;
@@ -881,4 +885,7 @@ a:hover {
 
 .video-result-card a {
     color: var(--orange, #DB571F);
+}
+.home-main > p {
+    margin-bottom: 15px;
 }
